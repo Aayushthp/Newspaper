@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F9F7F2;
+  --color-ink: #1A1A1A;
+  --color-accent: #8B0000;
+  --color-agedborder: #D3D0C5;
+  --font-serif: var(--font-playfair), "Merriweather", serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    /* subtle noise texture for aged paper feel */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+}
+
+@layer components {
+  /* Newspaper specific styles */
+  .newspaper-title {
+    @apply text-5xl md:text-7xl font-black text-center border-b-4 border-ink pb-4 mb-8 mt-6 uppercase tracking-widest decoration-ink;
+  }
+  
+  .column-divider {
+    @apply border-r border-agedborder/40 hidden md:block;
+  }
+
+  .article-headline {
+    @apply text-2xl font-bold leading-tight mb-3 capitalize;
+  }
+
+  .article-body {
+    @apply text-base leading-relaxed text-ink/90;
+  }
+
+  .article-body::first-letter {
+    float: left;
+    font-size: 3.5rem;
+    line-height: 1;
+    padding-right: 8px;
+    font-family: 'Old English Text MT', serif;
+    color: #1a1a1a;
+  }
+
+  .halftone-image {
+    filter: sepia(0.3) contrast(1.2);
+    @apply border-2 border-ink p-1 mix-blend-multiply;
+    background-color: var(--color-paper);
+  }
+
+  /* Cinematic gradient fade for video into article body */
+  .video-cinematic-fade {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  /* Newspaper grid: articles separated by 1px elegant rule lines */
+  .newspaper-cell {
+    @apply border-b border-gray-300 pb-6 mb-0;
+  }
+  .newspaper-cell + .newspaper-cell {
+    @apply border-t-0;
+  }
+
+  /* Category badges */
+  .badge {
+    @apply inline-flex items-center gap-1 text-[10px] font-sans font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm;
+  }
+  .badge-significance { @apply bg-[#8B0000]/10 text-[#8B0000]; }
+  .badge-war          { @apply bg-rose-900/10 text-rose-800; }
+  .badge-geopolitics  { @apply bg-amber-800/10 text-amber-800; }
+  .badge-tech         { @apply bg-blue-800/10 text-blue-800; }
+  .badge-sports       { @apply bg-emerald-800/10 text-emerald-800; }
+  .badge-general      { @apply bg-stone-600/10 text-stone-600; }
+}
